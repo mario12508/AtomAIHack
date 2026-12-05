@@ -67,13 +67,12 @@ YOLO предсказывает классы и число плодов. КБЖ�
 
 ## Пакетный прогон и метрики
 
-[Скрипт оценки](ml/tools/evaluate_fruit.py) работает локально на CPU. Он загружает пару `best.pt` и `inference.json`, проверяет SHA-256 весов из экспорта и использует подготовку изображений и настройки детекции веб-приложения. Для Windows выполните из корня проекта в PowerShell.
+[Скрипт оценки](ml/tools/evaluate_fruit.py) работает локально на CPU. Он загружает пару `best.pt` и `inference.json`, проверяет SHA-256 весов из экспорта и использует подготовку изображений и настройки детекции веб-приложения. Для установки Python-зависимостей из [requirements.txt](requirements.txt) нужен Python 3.12 x64. Выполните в PowerShell из корня проекта.
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
-& $python -m pip install --index-url https://download.pytorch.org/whl/cpu -r services/vision/requirements-cpu.txt
-& $python -m pip install -c services/vision/requirements-cpu.txt -r services/vision/requirements.txt -r services/api/requirements.txt pycocotools==2.0.11
+& $python -m pip install -r requirements.txt
 ```
 
 Для проверки на размеченном наборе передайте YOLO ZIP или распакованный каталог с `data.yaml`. По умолчанию используется `test`. Пустой файл меток означает проверенный фон. При наличии `sources.csv` скрипт исключает кадры, совпавшие с предыдущей частью по SHA-256, группе съёмки, ID или исходной странице фото. В V7.1 так выявлены три повторно закодированных фото Wikimedia из train, по одному в val и два в test.
