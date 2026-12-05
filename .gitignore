@@ -10,5 +10,6 @@
 **/.idea/
 ml/datasets/
 ml/models/
+ml-runs/
 *.log
 .vscode

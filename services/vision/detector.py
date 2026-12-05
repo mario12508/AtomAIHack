@@ -97,17 +97,14 @@ class Detector:
         self.options.setdefault("classes", sorted(config.classes))
         self.options["conf"] = min([config.predict_kwargs.conf, *config.confidence_by_class.values()])
 
-    def infer(self, stream: BinaryIO) -> InferenceResult:
-        with decode_image(stream) as image:
-            width, height = image.size
-            result = self.model.predict(image, device="cpu", verbose=False, save=False, **self.options)[0]
-
+    def predict_image(self, image: Image.Image, *, confidence: float | None = None) -> list[Detection]:
+        options = self.options if confidence is None else {**self.options, "conf": confidence}
+        result = self.model.predict(image, device="cpu", verbose=False, save=False, **options)[0]
         detections = []
         for x1, y1, x2, y2, score, label in result.boxes.data.tolist():
             class_id = int(label)
             class_name = self.config.classes.get(class_id)
-            threshold = self.config.confidence_by_class.get(class_id, self.config.predict_kwargs.conf)
-            if class_name is None or score <= threshold:
+            if class_name is None:
                 continue
             detections.append(Detection(
                 class_id=class_id,
@@ -115,6 +112,16 @@ class Detector:
                 confidence=score,
                 bbox=(x1, y1, x2, y2),
             ))
+        return detections
+
+    def infer(self, stream: BinaryIO) -> InferenceResult:
+        with decode_image(stream) as image:
+            width, height = image.size
+            candidates = self.predict_image(image)
+
+        thresholds = self.config.confidence_by_class
+        default = self.config.predict_kwargs.conf
+        detections = [item for item in candidates if item.confidence > thresholds.get(item.class_id, default)]
         return InferenceResult(width=width, height=height, model=self.config.model, detections=detections)
 
 
