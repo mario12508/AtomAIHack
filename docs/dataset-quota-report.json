@@ -1,0 +1,149 @@
+{
+  "full_archive": {
+    "train": {
+      "images": 3182,
+      "positive": 2179,
+      "background": 1003,
+      "boxes": {
+        "apple": 4797,
+        "banana": 716,
+        "pear": 2736,
+        "orange": 3470
+      },
+      "annotation": {
+        "upstream_labels": 3028,
+        "team_labels": 72,
+        "team_review": 26,
+        "team_capture": 56
+      }
+    },
+    "val": {
+      "images": 441,
+      "positive": 344,
+      "background": 97,
+      "boxes": {
+        "apple": 257,
+        "banana": 107,
+        "pear": 1147,
+        "orange": 180
+      },
+      "annotation": {
+        "upstream_labels": 423,
+        "team_review": 8,
+        "team_labels": 10
+      }
+    },
+    "test": {
+      "images": 484,
+      "positive": 380,
+      "background": 104,
+      "boxes": {
+        "apple": 250,
+        "banana": 110,
+        "pear": 1612,
+        "orange": 277
+      },
+      "annotation": {
+        "upstream_labels": 462,
+        "team_review": 12,
+        "team_labels": 10
+      }
+    }
+  },
+  "review_set": {
+    "train": {
+      "images": 150,
+      "positive": 120,
+      "background": 30,
+      "boxes": {
+        "apple": 145,
+        "banana": 92,
+        "pear": 179,
+        "orange": 49
+      },
+      "annotation": {
+        "team_labels": 72,
+        "upstream_labels": 13,
+        "team_capture": 56,
+        "team_review": 9
+      }
+    },
+    "test": {
+      "images": 50,
+      "positive": 40,
+      "background": 10,
+      "boxes": {
+        "apple": 63,
+        "banana": 20,
+        "pear": 47,
+        "orange": 41
+      },
+      "annotation": {
+        "upstream_labels": 39,
+        "team_labels": 8,
+        "team_review": 3
+      }
+    }
+  },
+  "review_total": {
+    "images": 200,
+    "positive": 160,
+    "background": 40,
+    "boxes": {
+      "apple": 208,
+      "banana": 112,
+      "pear": 226,
+      "orange": 90
+    },
+    "annotation": {
+      "team_labels": 80,
+      "upstream_labels": 52,
+      "team_capture": 56,
+      "team_review": 12
+    }
+  },
+  "own_capture_full_archive": {
+    "images": 56,
+    "positive": 50,
+    "background": 6,
+    "boxes": {
+      "apple": 55,
+      "banana": 30,
+      "pear": 57,
+      "orange": 0
+    },
+    "annotation": {
+      "team_capture": 56
+    }
+  },
+  "team_origin_review_set": {
+    "images": 148,
+    "positive": 108,
+    "background": 40,
+    "boxes": {
+      "apple": 113,
+      "banana": 72,
+      "pear": 143,
+      "orange": 17
+    },
+    "annotation": {
+      "team_labels": 80,
+      "team_capture": 56,
+      "team_review": 12
+    }
+  },
+  "excluded_test_origins": [
+    {
+      "image": "images/test/commons-mandarin_113282523_c26771ec7.jpg",
+      "reasons": [
+        "commons_file"
+      ]
+    },
+    {
+      "image": "images/test/commons-mandarin_39962878_0a74086ac.jpg",
+      "reasons": [
+        "commons_file"
+      ]
+    }
+  ]
+}
