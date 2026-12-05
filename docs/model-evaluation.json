@@ -1,0 +1,206 @@
+{
+  "yolo11m_own_fresh": {
+    "settings": {
+      "model": "yolo11m",
+      "weights_sha256": "cd8a1a5c1e1c0a842c6d84c1bd3a977931ba2b7ec66034ef82c0fa9390be6df1",
+      "inference_config_sha256": "82ac4df8607d20f42c39dc5b4acc1cef7a9946a4600fdab6a45c8b564c8689fc",
+      "predict_kwargs": {
+        "imgsz": 640,
+        "conf": 0.55,
+        "iou": 0.5,
+        "max_det": 100,
+        "rect": false,
+        "agnostic_nms": false,
+        "half": false,
+        "classes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "confidence_by_class": {
+        "apple": 0.7,
+        "banana": 0.55,
+        "pear": 0.65,
+        "orange": 0.7
+      },
+      "device": "cpu",
+      "torch_threads": 3,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "preprocessing": "FruitLens API: longest edge up to 1280 px, EXIF transpose, RGB, JPEG quality 82",
+      "dataset": "fruit_hard_v7_1_yolo.zip",
+      "split": "test",
+      "images": 482,
+      "limited_run": false,
+      "excluded_overlaps": [
+        {
+          "image": "images/test/commons-mandarin_113282523_c26771ec7.jpg",
+          "reasons": [
+            "commons_file"
+          ]
+        },
+        {
+          "image": "images/test/commons-mandarin_39962878_0a74086ac.jpg",
+          "reasons": [
+            "commons_file"
+          ]
+        }
+      ],
+      "elapsed_seconds": 298.217
+    },
+    "matching_iou": 0.5,
+    "ap_candidate_confidence": 0.001,
+    "classes": {
+      "apple": {
+        "ground_truth": 250,
+        "tp": 189,
+        "fp": 57,
+        "fn": 61,
+        "precision": 0.7682926829268293,
+        "recall": 0.756,
+        "f1": 0.7620967741935484,
+        "count_mae": 0.21991701244813278
+      },
+      "banana": {
+        "ground_truth": 110,
+        "tp": 86,
+        "fp": 12,
+        "fn": 24,
+        "precision": 0.8775510204081632,
+        "recall": 0.7818181818181819,
+        "f1": 0.8269230769230769,
+        "count_mae": 0.07053941908713693
+      },
+      "pear": {
+        "ground_truth": 1612,
+        "tp": 1187,
+        "fp": 89,
+        "fn": 425,
+        "precision": 0.9302507836990596,
+        "recall": 0.7363523573200993,
+        "f1": 0.8220221606648199,
+        "count_mae": 0.946058091286307
+      },
+      "orange": {
+        "ground_truth": 277,
+        "tp": 134,
+        "fp": 28,
+        "fn": 143,
+        "precision": 0.8271604938271605,
+        "recall": 0.48375451263537905,
+        "f1": 0.6104783599088838,
+        "count_mae": 0.34232365145228216
+      }
+    },
+    "macro_f1": 0.7553800929225822,
+    "count_mae": 1.5,
+    "negative_images": 102,
+    "negative_images_with_detection": 46,
+    "map50": 0.7642566894068653,
+    "map50_95": 0.5332087784380637,
+    "count_mae_macro": 0.3947095435684647
+  },
+  "yolo11m_v7_1": {
+    "settings": {
+      "model": "yolo11m",
+      "weights_sha256": "ccb24ff00043213a4f27025f3296dcc839ef47daa14544b4561afafeac330bb9",
+      "inference_config_sha256": "a19cc6831db5996b5ecd52af4d640e0d745f2399fea21eafe325db31ccbc967d",
+      "predict_kwargs": {
+        "imgsz": 640,
+        "conf": 0.5,
+        "iou": 0.5,
+        "max_det": 100,
+        "rect": false,
+        "agnostic_nms": false,
+        "half": false,
+        "classes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "confidence_by_class": {
+        "apple": 0.7,
+        "banana": 0.5,
+        "pear": 0.55,
+        "orange": 0.7
+      },
+      "device": "cpu",
+      "torch_threads": 3,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "preprocessing": "FruitLens API: longest edge up to 1280 px, EXIF transpose, RGB, JPEG quality 82",
+      "dataset": "fruit_hard_v7_1_yolo.zip",
+      "split": "test",
+      "images": 482,
+      "limited_run": false,
+      "excluded_overlaps": [
+        {
+          "image": "images/test/commons-mandarin_113282523_c26771ec7.jpg",
+          "reasons": [
+            "commons_file"
+          ]
+        },
+        {
+          "image": "images/test/commons-mandarin_39962878_0a74086ac.jpg",
+          "reasons": [
+            "commons_file"
+          ]
+        }
+      ],
+      "elapsed_seconds": 312.849
+    },
+    "matching_iou": 0.5,
+    "ap_candidate_confidence": 0.001,
+    "classes": {
+      "apple": {
+        "ground_truth": 250,
+        "tp": 203,
+        "fp": 11,
+        "fn": 47,
+        "precision": 0.9485981308411215,
+        "recall": 0.812,
+        "f1": 0.875,
+        "count_mae": 0.11203319502074689
+      },
+      "banana": {
+        "ground_truth": 110,
+        "tp": 90,
+        "fp": 5,
+        "fn": 20,
+        "precision": 0.9473684210526315,
+        "recall": 0.8181818181818182,
+        "f1": 0.8780487804878049,
+        "count_mae": 0.05186721991701245
+      },
+      "pear": {
+        "ground_truth": 1612,
+        "tp": 1205,
+        "fp": 48,
+        "fn": 407,
+        "precision": 0.9616919393455706,
+        "recall": 0.7475186104218362,
+        "f1": 0.8411867364746946,
+        "count_mae": 0.8070539419087137
+      },
+      "orange": {
+        "ground_truth": 277,
+        "tp": 135,
+        "fp": 6,
+        "fn": 142,
+        "precision": 0.9574468085106383,
+        "recall": 0.48736462093862815,
+        "f1": 0.645933014354067,
+        "count_mae": 0.3070539419087137
+      }
+    },
+    "macro_f1": 0.8100421328291416,
+    "count_mae": 1.2655601659751037,
+    "negative_images": 102,
+    "negative_images_with_detection": 11,
+    "map50": 0.8667227081376575,
+    "map50_95": 0.6344911369744161,
+    "count_mae_macro": 0.3195020746887967
+  }
+}

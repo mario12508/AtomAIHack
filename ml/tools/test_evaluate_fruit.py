@@ -20,6 +20,8 @@ class EvaluationTest(unittest.TestCase):
         self.assertEqual(report["classes"]["banana"]["fn"], 1)
         self.assertEqual(report["classes"]["pear"]["fp"], 1)
         self.assertAlmostEqual(report["macro_f1"], 1 / 6)
+        self.assertEqual(report["count_mae"], 1.0)
+        self.assertEqual(report["count_mae_macro"], 0.75)
 
     def test_coco_map_with_perfect_and_empty_results(self):
         images = [{"id": 1, "width": 40, "height": 40}]

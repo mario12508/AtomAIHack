@@ -220,6 +220,7 @@ def summarize(stats, image_count, count_error, negative_images, false_positive_i
     return {
         "classes": classes,
         "macro_f1": sum(row["f1"] for row in classes.values()) / len(CLASSES),
+        "count_mae_macro": sum(row["count_mae"] for row in classes.values()) / len(CLASSES),
         "count_mae": count_error / image_count,
         "negative_images": negative_images, "negative_images_with_detection": false_positive_images,
     }

@@ -4,6 +4,10 @@
 
 Демо развёрнуто на [it-miks.ru](https://it-miks.ru/).
 
+![FruitLens на компьютере — детекция плодов и расчёт КБЖУ](docs/screenshots/analysis-desktop.jpg)
+
+<img src="docs/screenshots/analysis-mobile.jpg" width="390" alt="Результат анализа на телефоне">
+
 ## Участники
 
 - [Марсель (mario12508)](https://github.com/mario12508) — разработка FruitLens, обучение модели и развёртывание приложения.
@@ -17,7 +21,7 @@
 docker compose up --build -d
 ```
 
-Откройте [http://localhost:8080](http://localhost:8080). При первой сборке Docker скачает зависимости. Для запуска уже собранных образов используйте `docker compose up -d`. Текущие веса `YOLO11m` с дообучением на собственных фото, параметры детекции и метрики лежат в [ml/models/current](ml/models/current). Для запуска обучение не требуется.
+Откройте [http://localhost:8080](http://localhost:8080). При первой сборке Docker скачает зависимости. Для запуска уже собранных образов используйте `docker compose up -d`. В [ml/models/current](ml/models/current) лежат веса YOLO11m V7.1, параметры детекции и журнал обучения. Для запуска обучение не требуется.
 
 При необходимости скопируйте `.env.example` в `.env`. `WEB_PORT` меняет порт страницы. Для доступа с другого устройства можно задать адрес `WEB_BIND`. При развёртывании за HTTPS установите `COOKIE_SECURE=true` и используйте отдельный пароль Postgres. `POSTGRES_PASSWORD` и пароль в `DATABASE_URL` задаются согласованно, специальные символы в URL кодируются.
 
@@ -80,15 +84,11 @@ py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r requirements.txt
 
-# Текущие веса из репозитория
-& $python ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/own-model-v7-1-test
-
-# Веса V7.1 после распаковки архива Kaggle
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\fruit_detector_v7_1.zip" -DestinationPath ml/models/v7_1
-& $python ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/v7-1-model-test
+# V7.1 из репозитория на отложенной части
+& $python ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/v7-1-test
 
 # Снимки организаторов, если эталонная разметка остаётся у жюри
-& $python ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/organizer-predictions
+& $python ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --output ml-runs/organizer-predictions
 ```
 
 ### Linux и macOS (Bash или Zsh)
@@ -100,22 +100,41 @@ python3.12 -m venv .venv
 python=.venv/bin/python
 "$python" -m pip install -r requirements.txt
 
-# Текущие веса из репозитория
-"$python" ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/own-model-v7-1-test
-
-# Веса V7.1 после распаковки архива Kaggle
-"$python" -m zipfile -e "$HOME/Downloads/fruit_detector_v7_1.zip" ml/models/v7_1
-"$python" ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/v7-1-model-test
+# V7.1 из репозитория на отложенной части
+"$python" ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/v7-1-test
 
 # Снимки организаторов, если эталонная разметка остаётся у жюри
-"$python" ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/organizer-predictions
+"$python" ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --output ml-runs/organizer-predictions
 ```
 
-Скрипт сохраняет `predictions.json` с именами файлов, рамками `xyxy` в пикселях и количеством объектов, а также `predictions.coco.json` с рамками `xywh`. В экспорте COCO ID 1–4 соответствуют apple, banana, pear, orange. Нумерацию изображений можно сверить по `predictions.json`, формат сдачи — по объявлению организаторов. Для размеченного набора `metrics.json` содержит mAP50, mAP50:95, Precision, Recall и F1 по классам, Macro F1 и MAE подсчёта по кадрам и по классам. Для mAP используется COCOeval и отдельный набор предсказаний с нижним порогом 0,001. Остальные метрики считаются на рабочем пороге при IoU сопоставления 0,50. В отчёте сохраняются параметры, хеши весов и конфигурации, размер выборки и список исключённых кадров. [COCO Detection Evaluation](https://cocodataset.org/#detection-eval)
+Скрипт сохраняет `predictions.json` с именами файлов, рамками `xyxy` в пикселях и количеством объектов, а также `predictions.coco.json` с рамками `xywh`. В экспорте COCO ID 1–4 соответствуют apple, banana, pear, orange. Нумерацию изображений можно сверить по `predictions.json`, формат сдачи — по объявлению организаторов. Для размеченного набора `metrics.json` содержит mAP50, mAP50:95, Precision, Recall и F1 по классам, Macro F1 и среднюю из четырёх поклассовых MAE в `count_mae_macro`. Поле `count_mae` показывает ошибку общего счётчика. Для mAP используется COCOeval и отдельный набор предсказаний с нижним порогом 0,001. Рабочие метрики считаются при IoU сопоставления 0,50. В отчёте сохраняются параметры, хеши весов и конфигурации, размер выборки и список исключённых кадров. [COCO Detection Evaluation](https://cocodataset.org/#detection-eval)
 
 Перед открытием закрытого набора выбирается одна пара весов и конфигурации. По умолчанию используются пороги из `inference.json`. Если организаторы требуют один общий порог, `--confidence` задаёт его для всех четырёх классов. Выберите значение на своей проверочной части и сохраните его для закрытого прогона. Для короткой проверки запуска используйте `--limit 14` и отдельный каталог результатов.
 
-Таблицы финального отчёта заполняются после прогона финальных весов отдельно для собственной отложенной и закрытой выборок. Встроенный test V7.1 используется для внутреннего сравнения. Метрики текущих весов из прежнего прогона лежат в [metrics.json](ml/models/current/metrics.json).
+### Результаты на отложенных данных
+
+Обе модели проверены на одних и тех же 482 кадрах `test` архива V7.1, включая 102 кадра без целевых фруктов. Два повторно закодированных снимка Wikimedia исключены. По группам и идентификаторам манифеста дополнительно сверены train и val предыдущей модели. Каждая модель использовала свой рабочий порог и одинаковую подготовку изображений веб-приложения. Предыдущий профиль взят из коммита `a2aee85`.
+
+| Метрика | YOLO11m Own | YOLO11m V7.1 |
+|---|---:|---:|
+| mAP50 | 76,43% | 86,67% |
+| mAP50–95 | 53,32% | 63,45% |
+| Macro F1 | 75,54% | 81,00% |
+| Макро-MAE, плодов на кадр и класс | 0,395 | 0,320 |
+| Фоновые кадры с ложной детекцией | 46/102 (45,10%) | 11/102 (10,78%) |
+
+Поклассовые результаты V7.1 при IoU сопоставления 0,50.
+
+| Класс | Размечено | Precision | Recall | F1 | MAE подсчёта |
+|---|---:|---:|---:|---:|---:|
+| Яблоко | 250 | 94,86% | 81,20% | 87,50% | 0,112 |
+| Банан | 110 | 94,74% | 81,82% | 87,80% | 0,052 |
+| Груша | 1612 | 96,17% | 74,75% | 84,12% | 0,807 |
+| Апельсин | 277 | 95,74% | 48,74% | 64,59% | 0,307 |
+
+На тех же кадрах число совпадений ложных рамок с размеченными нецелевыми объектами снизилось с 7 до 3 для «картофель → груша», с 12 до 1 для «помидор → яблоко» и с 9 до 2 для «мандарин → апельсин». Для «лимон → груша» осталось одно совпадение. Совпадения проверяли при IoU ≥ 0,50 и отсутствии сопоставления с объектом предсказанного класса. У апельсинов всё ещё низкая полнота (48,74%). На кадрах с сильным перекрытием модель может пропустить и другие фрукты.
+
+Поклассовые результаты обеих моделей и пороги сохранены в [отчёте сравнения](docs/model-evaluation.json). [Отчёт ноутбука](ml/models/current/metrics.json) содержит отдельный прогон на исходных 484 кадрах. Результаты на закрытом наборе организаторов будут опубликованы отдельно после прогона.
 
 ## Тесты
 
@@ -154,6 +173,8 @@ npm --prefix apps/web test
 ## Обучение V7.1 с мандаринами
 
 Загрузите `fruit_hard_v7_1_yolo.zip` одним приватным набором `atomai-fruit-hard-v7-1` и подключите его к [ноутбуку V7.1](ml/notebooks/train_fruit_kaggle_v7_1.ipynb). Включите GPU и Internet и выберите **Save Version → Save & Run All**. Итоговый архив весов называется `fruit_detector_v7_1.zip`.
+
+Текущая версия обучалась с инициализацией `yolo11m.pt`, на размере 640 и с `patience=22`. В журнале 85 эпох из запланированных 100. [Параметры обучения](ml/models/current/args.yaml) · [Журнал по эпохам](ml/models/current/results.csv) · [Параметры inference и SHA-256 весов](ml/models/current/inference.json)
 
 Мандарин добавлен как внутренний класс. В отчёте отдельно измеряется, как часто рамка «апельсин» попадает на мандарин. Ссылки на фото и лицензии указаны в `sources.csv`. Садовые кадры MetaFruit с лицензией CC BY-NC 4.0 можно исключить настройкой `INCLUDE_METAFRUIT = False` в ноутбуке. При первом подключении экспорта V7.1 пересоберите детектор командой `docker compose up -d --build vision`.
 
