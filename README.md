@@ -6,6 +6,8 @@
 
 Сдаваемая версия зафиксирована тегом [`submission-v7.1`](https://github.com/mario12508/AtomAIHack/tree/submission-v7.1). Веса и настройки входят в репозиторий. Для запуска приложения и проверки качества достаточно готового чекпойнта.
 
+Прогоночный архив на 200 фото [ссылка на диск](https://drive.google.com/file/d/1iq9Hby-IERgx_7gxrC4fPL2d4guOIkI7/view?usp=sharing)
+
 ![FruitLens на компьютере — детекция плодов и расчёт КБЖУ](docs/screenshots/analysis-desktop.jpg)
 
 <img src="docs/screenshots/analysis-mobile.jpg" width="390" alt="Результат анализа на телефоне">
