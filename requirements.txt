@@ -47,8 +47,10 @@ scipy==1.18.1
 setuptools==81.0.0
 starlette==1.10.0
 sympy==1.14.0
-torch==2.11.0+cpu
-torchvision==0.26.0+cpu
+torch==2.11.0+cpu; sys_platform != "darwin"
+torchvision==0.26.0+cpu; sys_platform != "darwin"
+torch==2.11.0; sys_platform == "darwin"
+torchvision==0.26.0; sys_platform == "darwin"
 truststore==0.10.5
 typing-extensions==4.16.0
 typing-inspection==0.4.5

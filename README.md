@@ -67,17 +67,19 @@ YOLO предсказывает классы и число плодов. КБЖ�
 
 ## Пакетный прогон и метрики
 
-[Скрипт оценки](ml/tools/evaluate_fruit.py) работает локально на CPU. Он загружает пару `best.pt` и `inference.json`, проверяет SHA-256 весов из экспорта и использует подготовку изображений и настройки детекции веб-приложения. Для установки Python-зависимостей из [requirements.txt](requirements.txt) нужен Python 3.12 x64. Выполните в PowerShell из корня проекта.
+[Скрипт оценки](ml/tools/evaluate_fruit.py) работает на CPU. Он загружает пару `best.pt` и `inference.json`, проверяет SHA-256 весов из экспорта и использует подготовку изображений и настройки детекции веб-приложения.
+
+Для проверки на размеченном наборе передайте YOLO ZIP или распакованный каталог с `data.yaml`. По умолчанию используется `test`. Пустой файл меток означает проверенный фон. При наличии `sources.csv` скрипт исключает кадры, совпавшие с предыдущей частью по SHA-256, группе съёмки, ID или исходной странице фото. В V7.1 так выявлены три повторно закодированных фото Wikimedia из train, по одному в val и два в test.
+
+Запускайте команды из корня проекта с Python 3.12. Зависимости устанавливаются из [requirements.txt](requirements.txt). Для каждого прогона укажите новый каталог в `ml-runs`.
+
+### Windows (PowerShell)
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r requirements.txt
-```
 
-Для проверки на размеченном наборе передайте YOLO ZIP или распакованный каталог с `data.yaml`. По умолчанию используется `test`. Пустой файл меток означает проверенный фон. При наличии `sources.csv` скрипт исключает кадры, совпавшие с предыдущей частью по SHA-256, группе съёмки, ID или исходной странице фото. В V7.1 так выявлены три повторно закодированных фото Wikimedia из train, по одному в val и два в test.
-
-```powershell
 # Текущие веса из репозитория
 & $python ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/own-model-v7-1-test
 
@@ -89,6 +91,26 @@ Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\fruit_detector_v7_1.zip"
 & $python ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/organizer-predictions
 ```
 
+### Linux и macOS (Bash или Zsh)
+
+Команды рассчитаны на Linux x86-64 и macOS 15 или новее на Apple Silicon. [Версии PyTorch для разных платформ](https://pytorch.org/get-started/previous-versions/)
+
+```bash
+python3.12 -m venv .venv
+python=.venv/bin/python
+"$python" -m pip install -r requirements.txt
+
+# Текущие веса из репозитория
+"$python" ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --output ml-runs/own-model-v7-1-test
+
+# Веса V7.1 после распаковки архива Kaggle
+"$python" -m zipfile -e "$HOME/Downloads/fruit_detector_v7_1.zip" ml/models/v7_1
+"$python" ml/tools/evaluate_fruit.py --dataset ml/datasets/fruit_hard_v7_1_yolo.zip --split test --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/v7-1-model-test
+
+# Снимки организаторов, если эталонная разметка остаётся у жюри
+"$python" ml/tools/evaluate_fruit.py --images ml/datasets/organizer-images --weights ml/models/v7_1/best.pt --config ml/models/v7_1/inference.json --output ml-runs/organizer-predictions
+```
+
 Скрипт сохраняет `predictions.json` с именами файлов, рамками `xyxy` в пикселях и количеством объектов, а также `predictions.coco.json` с рамками `xywh`. В экспорте COCO ID 1–4 соответствуют apple, banana, pear, orange. Нумерацию изображений можно сверить по `predictions.json`, формат сдачи — по объявлению организаторов. Для размеченного набора `metrics.json` содержит mAP50, mAP50:95, Precision, Recall и F1 по классам, Macro F1 и MAE подсчёта по кадрам и по классам. Для mAP используется COCOeval и отдельный набор предсказаний с нижним порогом 0,001. Остальные метрики считаются на рабочем пороге при IoU сопоставления 0,50. В отчёте сохраняются параметры, хеши весов и конфигурации, размер выборки и список исключённых кадров. [COCO Detection Evaluation](https://cocodataset.org/#detection-eval)
 
 Перед открытием закрытого набора выбирается одна пара весов и конфигурации. По умолчанию используются пороги из `inference.json`. Если организаторы требуют один общий порог, `--confidence` задаёт его для всех четырёх классов. Выберите значение на своей проверочной части и сохраните его для закрытого прогона. Для короткой проверки запуска используйте `--limit 14` и отдельный каталог результатов.
@@ -97,12 +119,24 @@ Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\fruit_detector_v7_1.zip"
 
 ## Тесты
 
+Windows (PowerShell)
+
 ```powershell
 & $python -m unittest discover -s ml/tools -v
 & $python -m unittest discover -s services/vision -v
 & $python -m unittest discover -s services/api -v
 npm.cmd --prefix apps/web ci
 npm.cmd --prefix apps/web test
+```
+
+Linux и macOS (Bash или Zsh)
+
+```bash
+"$python" -m unittest discover -s ml/tools -v
+"$python" -m unittest discover -s services/vision -v
+"$python" -m unittest discover -s services/api -v
+npm --prefix apps/web ci
+npm --prefix apps/web test
 ```
 
 Для интеграционных тестов API задайте `DATABASE_URL` с адресом отдельной тестовой PostgreSQL перед вызовом `unittest discover -s services/api`. Без этой переменной запускается тест подготовки изображения, а проверки с базой пропускаются.
