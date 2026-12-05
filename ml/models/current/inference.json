@@ -1,0 +1,52 @@
+{
+  "weights": "best.pt",
+  "sha256": "cd8a1a5c1e1c0a842c6d84c1bd3a977931ba2b7ec66034ef82c0fa9390be6df1",
+  "model": "yolo11m",
+  "training_recipe": "yolo11m_own_fresh",
+  "classes": {
+    "0": "apple",
+    "1": "banana",
+    "2": "pear",
+    "3": "orange"
+  },
+  "model_classes": {
+    "0": "apple",
+    "1": "banana",
+    "2": "pear",
+    "3": "orange",
+    "4": "potato"
+  },
+  "predict_kwargs": {
+    "max_det": 100,
+    "rect": false,
+    "agnostic_nms": false,
+    "half": false,
+    "classes": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "imgsz": 640,
+    "iou": 0.5,
+    "conf": 0.55
+  },
+  "confidence_by_class": {
+    "0": 0.7,
+    "1": 0.55,
+    "2": 0.65,
+    "3": 0.7
+  },
+  "evaluation_matching_iou": 0.5,
+  "preprocessing": "Pillow ImageOps.exif_transpose, convert RGB",
+  "versions": {
+    "ultralytics": "8.3.228",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "Pillow": "13.0.0",
+    "polars": "1.36.1",
+    "pycocotools": "2.0.11",
+    "kagglehub": "1.0.3"
+  },
+  "python_version": "3.13.16"
+}
