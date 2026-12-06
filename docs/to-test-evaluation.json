@@ -1,0 +1,208 @@
+{
+  "archive": "to_test.rar",
+  "archive_sha256": "3ccc4bfd3a69dc9297803b968a944ad1a87de146958fc19d4e58a720b3a00020",
+  "annotations_sha256": "c09e18bd015249651243c29e314e30f2c95c75c4097cf7d9ca35d99816dce8a6",
+  "archive_sources": {
+    "Fruit (zyhwp / hbt123-123)": 160,
+    "Open Images V7": 84,
+    "Duhok-FruitVeg16 v1.0": 123
+  },
+  "annotation_count": 626,
+  "annotation_counts_by_class": {
+    "apple": 159,
+    "banana": 171,
+    "pear": 168,
+    "orange": 128
+  },
+  "source_overlap": {
+    "archive_images": 367,
+    "original_images": 287,
+    "augmented_images": 80,
+    "images_matching_train_or_validation": 77,
+    "images_matching_train": 61,
+    "evidence_types": {
+      "open_images_id": 64,
+      "dfv16": 13,
+      "parent": 18
+    },
+    "original_images_without_known_overlap": 228
+  },
+  "whole_archive": {
+    "settings": {
+      "model": "yolo11m",
+      "weights_sha256": "ccb24ff00043213a4f27025f3296dcc839ef47daa14544b4561afafeac330bb9",
+      "inference_config_sha256": "a19cc6831db5996b5ecd52af4d640e0d745f2399fea21eafe325db31ccbc967d",
+      "predict_kwargs": {
+        "imgsz": 640,
+        "conf": 0.5,
+        "iou": 0.5,
+        "max_det": 100,
+        "rect": false,
+        "agnostic_nms": false,
+        "half": false,
+        "classes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "confidence_by_class": {
+        "apple": 0.7,
+        "banana": 0.5,
+        "pear": 0.55,
+        "orange": 0.7
+      },
+      "device": "cpu",
+      "torch_threads": 3,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "preprocessing": "FruitLens API: longest edge up to 1280 px, EXIF transpose, RGB, JPEG quality 82",
+      "dataset": "all images in to_test.rar",
+      "split": "test",
+      "images": 367,
+      "limited_run": false,
+      "excluded_overlaps": [],
+      "elapsed_seconds": 232.175
+    },
+    "matching_iou": 0.5,
+    "ap_candidate_confidence": 0.001,
+    "classes": {
+      "apple": {
+        "ground_truth": 159,
+        "tp": 130,
+        "fp": 5,
+        "fn": 29,
+        "precision": 0.9629629629629629,
+        "recall": 0.8176100628930818,
+        "f1": 0.8843537414965986,
+        "count_mae": 0.08719346049046321
+      },
+      "banana": {
+        "ground_truth": 171,
+        "tp": 160,
+        "fp": 17,
+        "fn": 11,
+        "precision": 0.903954802259887,
+        "recall": 0.935672514619883,
+        "f1": 0.9195402298850575,
+        "count_mae": 0.05449591280653951
+      },
+      "pear": {
+        "ground_truth": 168,
+        "tp": 140,
+        "fp": 35,
+        "fn": 28,
+        "precision": 0.8,
+        "recall": 0.8333333333333334,
+        "f1": 0.8163265306122449,
+        "count_mae": 0.1444141689373297
+      },
+      "orange": {
+        "ground_truth": 128,
+        "tp": 67,
+        "fp": 0,
+        "fn": 61,
+        "precision": 1.0,
+        "recall": 0.5234375,
+        "f1": 0.6871794871794872,
+        "count_mae": 0.16621253405994552
+      }
+    },
+    "macro_f1": 0.8268499972933471,
+    "count_mae_macro": 0.11307901907356949,
+    "count_mae": 0.2997275204359673,
+    "negative_images": 0,
+    "negative_images_with_detection": 0,
+    "map50": 0.8654030686325667,
+    "map50_95": 0.6652983431762555
+  },
+  "originals_no_known_overlap": {
+    "settings": {
+      "model": "yolo11m",
+      "weights_sha256": "ccb24ff00043213a4f27025f3296dcc839ef47daa14544b4561afafeac330bb9",
+      "inference_config_sha256": "a19cc6831db5996b5ecd52af4d640e0d745f2399fea21eafe325db31ccbc967d",
+      "predict_kwargs": {
+        "imgsz": 640,
+        "conf": 0.5,
+        "iou": 0.5,
+        "max_det": 100,
+        "rect": false,
+        "agnostic_nms": false,
+        "half": false,
+        "classes": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "confidence_by_class": {
+        "apple": 0.7,
+        "banana": 0.5,
+        "pear": 0.55,
+        "orange": 0.7
+      },
+      "device": "cpu",
+      "torch_threads": 3,
+      "platform": "Windows-11-10.0.26300-SP0",
+      "preprocessing": "FruitLens API: longest edge up to 1280 px, EXIF transpose, RGB, JPEG quality 82",
+      "dataset": "original images in to_test.rar without known V7.1 train/val source matches",
+      "split": "test",
+      "images": 228,
+      "limited_run": false,
+      "excluded_overlaps": [],
+      "elapsed_seconds": 171.972
+    },
+    "matching_iou": 0.5,
+    "ap_candidate_confidence": 0.001,
+    "classes": {
+      "apple": {
+        "ground_truth": 95,
+        "tp": 87,
+        "fp": 3,
+        "fn": 8,
+        "precision": 0.9666666666666667,
+        "recall": 0.9157894736842105,
+        "f1": 0.9405405405405406,
+        "count_mae": 0.04824561403508772
+      },
+      "banana": {
+        "ground_truth": 83,
+        "tp": 81,
+        "fp": 12,
+        "fn": 2,
+        "precision": 0.8709677419354839,
+        "recall": 0.9759036144578314,
+        "f1": 0.9204545454545454,
+        "count_mae": 0.05263157894736842
+      },
+      "pear": {
+        "ground_truth": 94,
+        "tp": 81,
+        "fp": 16,
+        "fn": 13,
+        "precision": 0.8350515463917526,
+        "recall": 0.8617021276595744,
+        "f1": 0.8481675392670157,
+        "count_mae": 0.12719298245614036
+      },
+      "orange": {
+        "ground_truth": 80,
+        "tp": 51,
+        "fp": 0,
+        "fn": 29,
+        "precision": 1.0,
+        "recall": 0.6375,
+        "f1": 0.7786259541984732,
+        "count_mae": 0.12719298245614036
+      }
+    },
+    "macro_f1": 0.8719471448651437,
+    "count_mae_macro": 0.08881578947368421,
+    "count_mae": 0.2149122807017544,
+    "negative_images": 0,
+    "negative_images_with_detection": 0,
+    "map50": 0.8981746250481774,
+    "map50_95": 0.7065580179199585
+  }
+}
